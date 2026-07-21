@@ -1,0 +1,145 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+}
+
+:root,
+.dark {
+  --bg: #0a0d12;
+  --surface: #1A1F27;
+  --surface-2: #232933;
+  --border: #2E3540;
+  --text: #F7F5F0;
+  --muted: #8A93A1;
+}
+
+.light {
+  --bg: #F7F5F0;
+  --surface: #FFFFFF;
+  --surface-2: #EDEBE4;
+  --border: #DEDACF;
+  --text: #12161C;
+  --muted: #5B6472;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply font-body antialiased;
+  position: relative;
+  background: var(--bg);
+  color: var(--text);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Global background: grid pattern, fixed so it stays consistent on every page */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, black 30%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, black 30%, transparent 100%);
+  opacity: 1;
+  pointer-events: none;
+}
+.light body::before {
+  opacity: 0;
+}
+
+/* Global background: corner glows, fixed so they stay in place while scrolling */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    radial-gradient(circle 320px at -5% -10%, rgba(46, 152, 115, 0.25), transparent 70%),
+    radial-gradient(circle 360px at 105% 100%, rgba(209, 73, 91, 0.18), transparent 70%);
+  opacity: 1;
+  pointer-events: none;
+}
+.light body::after {
+  opacity: 0;
+}
+
+::selection {
+  @apply bg-emerald/40;
+}
+
+/* Tabular numerals everywhere money appears */
+.figure {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+  @apply font-display font-bold tracking-tight;
+}
+
+/* Perforated ledger-stub edge, used on budget cards */
+.stub-edge {
+  position: relative;
+}
+.stub-edge::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background-image: repeating-linear-gradient(
+    to right,
+    rgba(247, 245, 240, 0.25) 0,
+    rgba(247, 245, 240, 0.25) 6px,
+    transparent 6px,
+    transparent 12px
+  );
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-ink-600 rounded-full;
+}
+
+/* Focus visibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #2e9873;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Theme toggle icon swap */
+.theme-icon {
+  transition: transform 0.35s ease, opacity 0.35s ease;
+}
+.theme-icon-enter {
+  transform: rotate(0deg);
+  opacity: 1;
+}
